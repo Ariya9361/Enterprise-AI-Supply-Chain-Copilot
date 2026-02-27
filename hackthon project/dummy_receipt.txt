@@ -1,0 +1,4 @@
+Receipt FF-123456789
+Carrier: FastFreight
+Received: 9x Widget A
+Condition: Good

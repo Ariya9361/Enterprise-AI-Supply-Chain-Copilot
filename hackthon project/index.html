@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Supply Chain Copilot</title>
+    <!-- Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="results.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                        </path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Enterprise AI Supply Chain Copilot</h1>
+                    <p>Streamlining procurement and document analysis</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="settings-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    Settings
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="container layout-single">
+
+            <!-- Upload Documents Card -->
+            <section class="card" id="upload-card">
+                <div class="card-header">
+                    <h2>Upload Documents</h2>
+                    <p class="card-subtitle">Drag and drop invoices, POs, or shipping manifests.</p>
+                </div>
+                <div class="card-body">
+                    <!-- Upload Component with Stateful Logic -->
+                    <div class="upload-component" id="upload-component">
+                        <div class="upload-zone" id="drop-zone">
+                            <div class="upload-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <p class="placeholder-title">Drag and drop files here</p>
+                            <p class="placeholder-desc">Support for .txt and .docx</p>
+                            <input type="file" id="file-input" multiple accept=".txt,.docx" class="hidden-input">
+                            <button class="btn btn-outline mt-4" id="browse-btn">Browse Files</button>
+                        </div>
+
+                        <div class="file-list-container my-4 hidden" id="file-list-container">
+                            <p class="text-sm font-medium mb-2" id="file-count-label">Selected files: 0</p>
+                            <ul class="file-list" id="file-list"></ul>
+                        </div>
+
+                        <div class="helper-text my-4">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <p>Upload PO, Invoice, and Receipt. Matching is deterministic; AI is only used for
+                                extraction and explanation.</p>
+                        </div>
+
+                        <button class="btn btn-primary w-full mt-2" id="run-match-btn" disabled>
+                            <span id="btn-text">Run 3-Way Match</span>
+                            <div class="spinner hidden" id="loading-spinner"></div>
+                        </button>
+
+                        <!-- Error Panel -->
+                        <div class="error-panel hidden mt-4" id="error-message">
+                            <div class="error-panel-header">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <strong>Error</strong>
+                            </div>
+                            <p class="error-panel-text" id="error-text"></p>
+                        </div>
+
+                        <!-- View Full Report Button -->
+                        <button class="btn btn-outline w-full mt-4 hidden" id="view-report-btn">
+                            View Full Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Checklist Section -->
+            <div class="demo-checklist">
+                <h3 class="checklist-title">Demo Features</h3>
+                <ul class="checklist-items">
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        AI extraction (Groq Llama3)
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Deterministic matching rules
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Structured mismatch reasons
+                    </li>
+                    <li>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Downloadable Word report
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Wrapping Container closure -->
+        </div>
+        </div>
+
+        <footer class="app-footer">
+            <div class="container">
+                <p>Backend: http://127.0.0.1:8000</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button id="close-settings-btn" class="close-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key-input">GROQ API Key (Optional)</label>
+                    <input type="password" id="api-key-input" class="form-control" placeholder="gsk_...">
+                    <p class="helper-text-sm">Used for AI explanation. If left blank, the backend default is used.</p>
+                </div>
+                <div class="form-group mt-4">
+                    <label for="strictness-select">Matching Strictness</label>
+                    <select id="strictness-select" class="form-control">
+                        <option value="exact">Exact Match (Strict)</option>
+                        <option value="fuzzy">Fuzzy Match (Tolerate minor discrepancies)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer mt-6">
+                <button id="save-settings-btn" class="btn btn-primary w-full">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

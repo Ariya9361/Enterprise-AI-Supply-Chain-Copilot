@@ -1,0 +1,4 @@
+INV-99231
+Vendor: Acme Corp
+Total: $1,050.00
+Items: 10x Widget A @ $105.00
